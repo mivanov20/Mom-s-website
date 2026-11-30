@@ -1,39 +1,45 @@
-:root {
-  color-scheme: light;
-  --line: #d8e5f5;
-  --bg: #ffffff;
-  --panel: #f4f8fd;
-  --ink: #0b2545;
-  --muted: #134074;
-  --gold: #ef9d4d;
-  --header-surface: rgba(255, 255, 255, 0.96);
-  --header-surface-alt: rgba(255, 255, 255, 0.96);
-  --header-accent: rgba(11, 37, 69, 0.05);
-  --surface: #ffffff;
-  --button-ink: #0b2545;
-  --action-start: #ffd7aa;
-  --action-end: #ef9d4d;
-  --toggle-surface: #ffffff;
-  --toggle-hover: #f0f6fc;
-}
-
+/* Luna is the default look. Light mode is the same layout with light surfaces. */
+:root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --line: #385a87;
-  --bg: #071a31;
-  --panel: #0f2a4a;
-  --ink: #d6e8ff;
-  --muted: #ffb46f;
-  --gold: #ffad5f;
-  --header-surface: rgba(8, 28, 52, 0.94);
-  --header-surface-alt: rgba(11, 39, 69, 0.94);
-  --header-accent: rgba(255, 173, 95, 0.18);
-  --surface: #0a223e;
-  --button-ink: #1f2833;
-  --action-start: #ffc27f;
-  --action-end: #ff9f45;
-  --toggle-surface: #15345b;
-  --toggle-hover: #1d446f;
+  --line: rgba(246, 243, 238, 0.14);
+  --bg: #090a10;
+  --panel: rgba(18, 21, 30, 0.86);
+  --ink: #f6f3ee;
+  --muted: #c9c3b8;
+  --gold: #ff7a1a;
+  --header-surface: rgba(9, 10, 16, 0.9);
+  --header-surface-alt: rgba(9, 10, 16, 0.78);
+  --header-accent: rgba(201, 77, 5, 0.22);
+  --surface: #12151d;
+  --button-ink: #ffffff;
+  --action-start: #d2570a;
+  --action-end: #c94d05;
+  --toggle-surface: rgba(255, 255, 255, 0.04);
+  --toggle-hover: rgba(255, 122, 26, 0.14);
+  --link-blue: #ffb068;
+  --link-blue-hover: #ffd0a8;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --line: rgba(23, 20, 15, 0.12);
+  --bg: #f3f0ea;
+  --panel: #ffffff;
+  --ink: #17140f;
+  --muted: #4e4942;
+  --gold: #c94d05;
+  --header-surface: rgba(255, 252, 248, 0.94);
+  --header-surface-alt: rgba(255, 252, 248, 0.9);
+  --header-accent: rgba(201, 77, 5, 0.12);
+  --surface: #ffffff;
+  --button-ink: #ffffff;
+  --action-start: #d2570a;
+  --action-end: #c94d05;
+  --toggle-surface: #ffffff;
+  --toggle-hover: #fff4ec;
+  --link-blue: #9a3412;
+  --link-blue-hover: #7c2d12;
 }
 
 * {
@@ -1377,15 +1383,15 @@ p {
   }
 }
 
+/* Visible by default. JS may arm a fade only after it confirms motion is allowed. */
 .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 520ms ease, transform 520ms ease;
+  opacity: 1;
+  transform: none;
 }
 
 .reveal-on-scroll.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 .cards {
@@ -2444,15 +2450,16 @@ p {
   display: none;
 }
 
-/* Phone numbers and email addresses look like links: blue and underlined */
-:root {
-  --link-blue: #0645ad;
-  --link-blue-hover: #0b0080;
+/* Phone numbers and email addresses stay underlined so they read as links. */
+:root,
+[data-theme="dark"] {
+  --link-blue: #ffb068;
+  --link-blue-hover: #ffd0a8;
 }
 
-[data-theme="dark"] {
-  --link-blue: #7db4ff;
-  --link-blue-hover: #b3d3ff;
+[data-theme="light"] {
+  --link-blue: #9a3412;
+  --link-blue-hover: #7c2d12;
 }
 
 .contact-details-card a,
@@ -2664,7 +2671,7 @@ main.page-content > * {
   background: currentColor;
 }
 
-@media (max-width: 1180px) {
+@media (max-width: 1360px) {
   .brand {
     order: 0;
     margin-right: auto;
@@ -2781,7 +2788,7 @@ main.page-content > * {
 }
 
 /* Header on laptops and desktops: logo, all page buttons and the switch on ONE aligned row */
-@media (min-width: 1181px) {
+@media (min-width: 1361px) {
   .header-inner {
     flex-wrap: nowrap;
     align-items: center;
