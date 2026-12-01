@@ -55,20 +55,20 @@
     </header>
 
     <main id="main">
-      <section class="hero relative isolate min-h-[640px] overflow-hidden lg:min-h-[760px]">
-        <img class="absolute inset-0 h-full w-full object-cover object-[70%_center]" src="Assets/hero-truck.jpg" alt="" />
-        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,8,12,0.92)_0%,rgba(6,8,12,0.72)_42%,rgba(6,8,12,0.28)_100%)]"></div>
-        <div class="relative mx-auto flex min-h-[640px] w-full max-w-[1180px] flex-col justify-center px-4 py-16 lg:min-h-[760px] lg:px-6">
-          <p class="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[0.72rem] font-bold uppercase tracking-[0.14em] text-[#ffb068]">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#ff7a1a] shadow-[0_0_10px_#ff7a1a]" aria-hidden="true"></span>
+      <section class="photo-frame photo-frame--hero hero">
+        <div class="photo-frame__media" aria-hidden="true">
+          <img src="Assets/hero-truck.jpg" alt="" />
+        </div>
+        <div class="photo-frame__shade" aria-hidden="true"></div>
+        <div class="photo-frame__content">
+          <p class="photo-badge">
+            <span class="photo-badge__dot" aria-hidden="true"></span>
             Compliance, Bookkeeping &amp; Tax Solutions
           </p>
-          <h1 class="mt-6 max-w-[16ch] text-[2.6rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-white sm:text-6xl lg:text-[4.4rem]">
-            For Carriers Operating in Canada and the United States
-          </h1>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a class="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--orange)] px-6 text-[0.95rem] font-bold text-white shadow-[0_12px_28px_rgba(211,84,10,0.35)]" href="contact.html">Request Consultation</a>
-            <a class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/25 bg-black/20 px-6 text-[0.95rem] font-bold text-white" href="services.html">Explore Services</a>
+          <h1 class="photo-frame__title">For Carriers Operating in Canada and the United States</h1>
+          <div class="photo-frame__actions">
+            <a class="photo-btn" href="contact.html">Request Consultation</a>
+            <a class="photo-btn photo-btn--ghost" href="services.html">Explore Services</a>
           </div>
         </div>
       </section>
@@ -201,14 +201,16 @@
         </ul>
       </section>
 
-      <section class="photo-band reveal-on-scroll relative isolate overflow-hidden">
-        <img class="absolute inset-0 h-full w-full object-cover object-[70%_center]" src="Assets/hero-truck.jpg" alt="" />
-        <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(6,8,12,0.9),rgba(6,8,12,0.45))]"></div>
-        <div class="relative mx-auto flex min-h-[420px] w-full max-w-[1180px] flex-col justify-center px-4 py-16 lg:px-6">
-          <p class="max-w-xl text-3xl font-extrabold leading-tight tracking-[-0.04em] text-white lg:text-5xl">Practical guidance, straightforward answers, and dependable support.</p>
-          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a class="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--orange)] px-6 font-bold text-white" href="contact.html">Request Consultation</a>
-            <a class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/30 px-6 font-bold text-white" href="tel:+17809371373">780-937-1373</a>
+      <section class="photo-frame photo-frame--band photo-band reveal-on-scroll">
+        <div class="photo-frame__media" aria-hidden="true">
+          <img src="Assets/hero-truck.jpg" alt="" />
+        </div>
+        <div class="photo-frame__shade" aria-hidden="true"></div>
+        <div class="photo-frame__content">
+          <p class="photo-frame__title photo-frame__title--band">Practical guidance, straightforward answers, and dependable support.</p>
+          <div class="photo-frame__actions">
+            <a class="photo-btn" href="contact.html">Request Consultation</a>
+            <a class="photo-btn photo-btn--ghost" href="tel:+17809371373">780-937-1373</a>
           </div>
         </div>
       </section>
