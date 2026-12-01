@@ -9,6 +9,28 @@ if (header && toggle) {
   })
 }
 
+const themeToggle = document.querySelector('.theme-toggle')
+
+if (themeToggle) {
+  const syncThemeToggle = () => {
+    const dark = document.documentElement.dataset.theme !== 'light'
+    themeToggle.setAttribute('aria-checked', String(dark))
+    themeToggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode')
+  }
+
+  syncThemeToggle()
+  themeToggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'
+    document.documentElement.dataset.theme = next
+    try {
+      localStorage.setItem('flowfreight-theme', next)
+    } catch {
+      /* The page still switches for this visit. */
+    }
+    syncThemeToggle()
+  })
+}
+
 // Entrance motion only. Sections stay visible if motion is reduced, if
 // IntersectionObserver is missing, or if the observer never fires.
 const revealSections = document.querySelectorAll('main > section:not(.hero)')

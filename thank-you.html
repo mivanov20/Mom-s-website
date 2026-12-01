@@ -1,8 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("flowfreight-theme");
+        document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+
     <title>Thank You | FlowFreight</title>
     <meta name="theme-color" content="#1e72b6" />
     <link rel="stylesheet" href="site.css" />
@@ -31,6 +40,10 @@
         <a href="resources.html">Resources</a>
         <a href="contact.html">Contact</a>
       </nav>
+            <a class="header-phone" href="tel:+17809371373">780-937-1373</a>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Switch to light mode">
+        <span class="theme-knob" aria-hidden="true"></span>
+      </button>
       <a class="btn btn-primary header-cta" href="contact.html">Request Consultation</a>
     </header>
 

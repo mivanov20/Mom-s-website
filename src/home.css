@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../site/fonts/manrope-latin.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #090b10;
+  --ink: #f6f3ee;
+  --muted: #c7c1b6;
+  --card: rgba(16, 18, 26, 0.9);
+  --line: rgba(246, 243, 238, 0.12);
+  --orange: #d3540a;
+  --orange-2: #e26412;
+  --header: rgba(8, 9, 13, 0.9);
+  --chip: rgba(255, 255, 255, 0.04);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f1eb;
+  --ink: #17140f;
+  --muted: #4e4942;
+  --card: #ffffff;
+  --line: rgba(23, 20, 15, 0.12);
+  --orange: #c94d05;
+  --orange-2: #d3540a;
+  --header: rgba(255, 252, 248, 0.94);
+  --chip: rgba(23, 20, 15, 0.04);
+}
+
+html {
+  scroll-padding-top: 7.5rem;
+}
+
+main > section {
+  scroll-margin-top: 7.5rem;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 420px at 100% -10%, rgba(211, 84, 10, 0.18), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: Manrope, "Segoe UI", sans-serif;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -4rem;
+  z-index: 50;
+  background: #fff;
+  color: #17140f;
+  font-weight: 800;
+  padding: 0.6rem 1rem;
+  border-radius: 0.6rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+@media (max-width: 1023px) {
+  .home-nav {
+    display: none;
+  }
+
+  .site-header.nav-open .home-nav {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-nav {
+    display: flex;
+    position: static;
+    width: 100%;
+    flex-flow: row wrap;
+    justify-content: center;
+    margin-top: 0.35rem;
+  }
+}
+
+[data-theme="light"] .theme-knob {
+  transform: translateX(1.35rem);
+}
+
+.reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+html.js-reveal .reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 560ms ease, transform 560ms ease;
+}
+
+html.js-reveal .reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal .reveal-on-scroll,
+  html.js-reveal .reveal-on-scroll.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #ff7a1a;
+  outline-offset: 3px;
+}

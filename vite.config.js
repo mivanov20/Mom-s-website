@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite'
 import { readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
@@ -12,6 +13,7 @@ const pages = Object.fromEntries(
 
 // https://vite.dev/config/
 export default defineConfig({
+  plugins: [tailwindcss()],
   build: {
     rollupOptions: {
       input: pages,

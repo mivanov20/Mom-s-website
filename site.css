@@ -920,6 +920,95 @@ html.js-reveal .reveal-on-scroll.is-visible {
   }
 }
 
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  width: 3.6rem;
+  height: 2.4rem;
+  padding: 0.15rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip, rgba(255, 255, 255, 0.04));
+  cursor: pointer;
+}
+
+.theme-knob {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: var(--orange, #d3540a);
+  transition: transform 160ms ease;
+}
+
+[data-theme="light"] .theme-knob {
+  transform: translateX(1.25rem);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-block {
+  margin-right: auto;
+}
+
+@media (min-width: 1041px) {
+  .main-nav {
+    order: 5;
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+[data-theme="light"] body {
+  background: #f4f1eb;
+  color: #17140f;
+}
+
+[data-theme="light"] .site-header {
+  background: rgba(255, 252, 248, 0.94);
+}
+
+[data-theme="light"] .company-name,
+[data-theme="light"] .main-nav a,
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3 {
+  color: #17140f;
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .tile,
+[data-theme="light"] .page-hero,
+[data-theme="light"] .columns-3 article,
+[data-theme="light"] .chips p,
+[data-theme="light"] .what-we-do .chips p,
+[data-theme="light"] .cta {
+  background: #ffffff;
+  color: #17140f;
+}
+
+[data-theme="light"] .hero h1,
+[data-theme="light"] .hero .eyebrow {
+  color: #ffffff;
+}
+
 @media (max-width: 700px) {
   .hero-overlay {
     background: linear-gradient(180deg, rgba(6, 8, 12, 0.45), rgba(6, 8, 12, 0.82));
