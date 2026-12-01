@@ -1,13 +1,148 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="0; url=site/us-operations.html">
-  <meta name="description" content="Redirecting to FlowFreight U.S. operations page.">
-  <title>Redirecting...</title>
-</head>
-<body>
-  <p>Redirecting to <a href="site/us-operations.html">U.S. Operations</a>...</p>
-</body>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem("flowfreight-theme");
+        document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+
+    <title>U.S. Operations | FlowFreight</title>
+    <meta name="theme-color" content="#1e72b6" />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="logo-block">
+        <a class="brand-row" href="index.html">
+          <img class="brand-logo" src="Assets/flowfreight-logo.png" alt="" width="45" height="45" />
+          <span class="company-name">FlowFreight</span>
+        </a>
+        <p class="logo-title">Compliance, Bookkeeping &amp; Tax Solutions</p>
+        <p class="logo-subtitle">For Trucking Companies</p>
+      </div>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+      <nav id="main-nav" class="main-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="start-a-trucking-company.html">Start a Trucking Company</a>
+        <a class="active" aria-current="page" href="us-operations.html">U.S. Operations</a>
+        <a href="financial-services.html">Financial Services</a>
+        <a href="resources.html">Resources</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+            <a class="header-phone" href="tel:+17809371373">780-937-1373</a>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Switch to light mode">
+        <span class="theme-knob" aria-hidden="true"></span>
+      </button>
+      <a class="btn btn-primary header-cta" href="contact.html">Request Consultation</a>
+    </header>
+
+    <main id="main">
+      <section class="page-hero"><h1>U.S. Operations for Canadian Carriers</h1></section>
+      <section class="page-content">
+        <article class="card">
+          <p>
+            As more of the carriers we worked with expanded beyond Canada, questions about USDOT numbers, permits,
+            fuel taxes, and cross-border requirements became increasingly common.
+          </p>
+          <p>
+            Over time, supporting operations in the United States became part of the ongoing relationships we had already
+            built with carriers operating in Canada.
+          </p>
+        </article>
+        <div class="tiles">
+          <article class="tile">
+            <h2 class="sub-heading">Registrations</h2>
+            <ul>
+              <li>USDOT Number</li>
+              <li>MC Number</li>
+              <li>BOC-3 Filing</li>
+              <li>UCR Registration</li>
+              <li>Drug and Alcohol Clearinghouse Enrollment</li>
+              <li>Weigh Station Bypass Programs</li>
+              <li>Trade Certification Assistance: CTPAT, PIP, and Fast-Track</li>
+            </ul>
+          </article>
+          <article class="tile">
+            <h2 class="sub-heading">Trip &amp; Fuel Permits</h2>
+            <ul>
+              <li>Temporary Permits</li>
+              <li>Fuel Permits</li>
+              <li>Kentucky KYU Permit</li>
+              <li>New Mexico Weight Distance Tax Permit</li>
+              <li>Oregon Weight-Mile Tax</li>
+              <li>New York HUT</li>
+            </ul>
+          </article>
+          <article class="tile">
+            <h2 class="sub-heading">Compliance Support</h2>
+            <ul>
+              <li>Expiration Tracking</li>
+              <li>Permit Renewals</li>
+              <li>Compliance Calendar</li>
+              <li>Driver Files Management</li>
+              <li>Vehicle Files Management</li>
+              <li>Regulatory Updates</li>
+              <li>ELD Mandate</li>
+              <li>HOS Monitoring</li>
+              <li>Management of Cross-Border Documentation</li>
+              <li>Customs and Border Crossing Requirements and Training</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-contact">
+          <h3>Contact Us</h3>
+          <ul>
+            <li><a href="mailto:contact@flowfreight.ca">contact@flowfreight.ca</a></li>
+            <li><a href="tel:+17809371373">780-937-1373</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="start-a-trucking-company.html">Start a Trucking Company</a></li>
+            <li><a href="us-operations.html">U.S. Operations</a></li>
+            <li><a href="financial-services.html">Financial Services</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Core Services</h3>
+          <ul>
+            <li>Bookkeeping Services</li>
+            <li>Corporate Tax Preparation</li>
+            <li>IFTA Reporting</li>
+            <li>NSC, FMCSA &amp; DOT Compliance</li>
+            <li>Audit Support</li>
+            <li>Fleet Compliance</li>
+            <li>Cross-Border Operations</li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Compliance, Bookkeeping &amp; Tax Solutions for Trucking Companies</p>
+        </div>
+      </div>
+      <p class="footer-legal">&copy; 2026 FlowFreight. All rights reserved.</p>
+    </footer>
+    <script type="module" src="site.js"></script>
+  </body>
 </html>

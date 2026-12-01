@@ -1,0 +1,20 @@
+{
+  "name": "mom-s-website",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "eslint": "^10.5.0",
+    "globals": "^17.6.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.1.0"
+  }
+}

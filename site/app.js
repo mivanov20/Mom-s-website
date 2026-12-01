@@ -344,14 +344,15 @@ function initThemeToggle() {
   }
 
   const savedTheme = localStorage.getItem(storageKey);
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+  // Luna dark is the site look. A saved choice still wins.
+  const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
 
   function updateLogoSources(theme) {
     logoImages.forEach((image) => {
       const lightSrc = image.getAttribute("data-logo-light");
       const darkSrc = image.getAttribute("data-logo-dark");
-      const nextSrc = theme === "dark" ? darkSrc : lightSrc;
+      // The footer stays on the dark band, so it keeps the light-colored mark.
+      const nextSrc = theme === "dark" || image.closest(".site-footer") ? darkSrc : lightSrc;
 
       if (!nextSrc) {
         return;
@@ -399,38 +400,52 @@ function initThemeToggle() {
 }
 
 function initScrollReveal() {
-  const sections = document.querySelectorAll("main.page-content > section:not(.hero)");
+  const sections = document.querySelectorAll("main.page-content > section:not(.hero):not(.photo-hero):not(#top)");
 
-  if (sections.length === 0) {
+  if (sections.length === 0 || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
 
   sections.forEach((section) => {
     section.classList.add("reveal-on-scroll");
+    const rect = section.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      section.classList.add("is-visible");
+    }
   });
 
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    sections.forEach((section) => {
-      section.classList.add("is-visible");
-    });
-    return;
-  }
+  document.documentElement.classList.add("js-reveal");
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+        if (!entry.isIntersecting) {
+          return;
+        }
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
       });
     },
     {
-      threshold: 0.16,
-      rootMargin: "0px 0px -8% 0px"
+      threshold: 0,
+      rootMargin: "0px 0px 0px 0px"
     }
   );
 
   sections.forEach((section) => {
     observer.observe(section);
   });
+
+  // If the observer never fires, sections must not stay blank.
+  window.setTimeout(() => {
+    sections.forEach((section) => {
+      section.classList.add("is-visible");
+    });
+  }, 1200);
 }
 
 function initNavToggle() {
@@ -459,7 +474,7 @@ function initNavToggle() {
   });
 
   // Going back to a wide screen: reset so the links are never stuck hidden
-  window.matchMedia("(min-width: 1181px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 1361px)").addEventListener("change", (event) => {
     if (event.matches) {
       setOpen(false);
     }
@@ -619,7 +634,18 @@ function initAnswersPage() {
   renderResults();
 }
 
+function initMissingImages() {
+  document.querySelectorAll(".photo-hero-bg img").forEach((image) => {
+    const markMissing = () => image.classList.add("is-missing");
+    image.addEventListener("error", markMissing);
+    if (image.complete && image.naturalWidth === 0) {
+      markMissing();
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initMissingImages();
   initThemeToggle();
   initNavToggle();
   initScrollReveal();
