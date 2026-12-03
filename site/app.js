@@ -1,3 +1,6 @@
+import lightLogo from "../assets/uploads/light logo.png";
+import darkLogo from "../assets/uploads/dark logo.png";
+
 const workflowMessages = {
   onboarding: "Start with a client intake checklist, define responsibilities, and lock down communication channels in week one.",
   dispatch: "Set daily check-in slots, assign escalation rules, and use one shared status board for dispatch, billing, and support.",
@@ -344,14 +347,14 @@ function initThemeToggle() {
   }
 
   const savedTheme = localStorage.getItem(storageKey);
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+  const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
 
   function updateLogoSources(theme) {
     logoImages.forEach((image) => {
       const lightSrc = image.getAttribute("data-logo-light");
       const darkSrc = image.getAttribute("data-logo-dark");
-      const nextSrc = theme === "dark" ? darkSrc : lightSrc;
+      const bundled = theme === "dark" ? darkLogo : lightLogo;
+      const nextSrc = bundled || (theme === "dark" ? darkSrc : lightSrc);
 
       if (!nextSrc) {
         return;
@@ -392,37 +395,9 @@ function initThemeToggle() {
 }
 
 function initScrollReveal() {
-  const sections = document.querySelectorAll("main.page-content > section:not(.hero)");
-
-  if (sections.length === 0) {
-    return;
-  }
-
-  sections.forEach((section) => {
-    section.classList.add("reveal-on-scroll");
-  });
-
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    sections.forEach((section) => {
-      section.classList.add("is-visible");
-    });
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        entry.target.classList.toggle("is-visible", entry.isIntersecting);
-      });
-    },
-    {
-      threshold: 0.16,
-      rootMargin: "0px 0px -8% 0px"
-    }
-  );
-
-  sections.forEach((section) => {
-    observer.observe(section);
+  /* Sections stay painted. The old observer removed .is-visible on the way out and left bands blank. */
+  document.querySelectorAll(".reveal-on-scroll").forEach((section) => {
+    section.classList.add("is-visible");
   });
 }
 

@@ -6,3 +6,7 @@ __MACOSX/
 # Editor / system files
 *.swp
 *~
+
+# Build output
+node_modules/
+dist/
