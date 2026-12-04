@@ -394,11 +394,48 @@ function initThemeToggle() {
   applyTheme(initialTheme);
 }
 
+function isInRevealView(element) {
+  const rect = element.getBoundingClientRect();
+  const bottomLimit = window.innerHeight * 0.92;
+  return rect.top < bottomLimit && rect.bottom > 0;
+}
+
 function initScrollReveal() {
-  /* Sections stay painted. The old observer removed .is-visible on the way out and left bands blank. */
-  document.querySelectorAll(".reveal-on-scroll").forEach((section) => {
-    section.classList.add("is-visible");
+  const blocks = document.querySelectorAll(
+    "main.page-content > section:not(#top):not(.hero):not(.photo-hero), .site-footer"
+  );
+
+  if (blocks.length === 0) {
+    return;
+  }
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canObserve = "IntersectionObserver" in window && !reduceMotion;
+
+  blocks.forEach((block) => {
+    block.classList.add("reveal-on-scroll");
+    if (!canObserve || isInRevealView(block)) {
+      block.classList.add("is-visible");
+    }
   });
+
+  if (!canObserve) {
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle("is-visible", entry.isIntersecting);
+      });
+    },
+    {
+      threshold: 0,
+      rootMargin: "0px 0px -8% 0px"
+    }
+  );
+
+  blocks.forEach((block) => observer.observe(block));
 }
 
 function initMenuToggle() {
