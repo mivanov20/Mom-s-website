@@ -2866,11 +2866,36 @@ html[data-theme] .footer-col h3 {
 }
 
 html[data-theme] .contact-page-hero {
-  background:
-    radial-gradient(640px 280px at 82% 0%, rgba(255, 122, 26, 0.3), transparent 70%),
-    radial-gradient(420px 220px at 8% 100%, rgba(255, 122, 26, 0.12), transparent 70%),
-    #07090e;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: clamp(420px, 52vh, 560px);
+  background: #07090e;
   color: #f6f3ee;
+}
+
+html[data-theme] .contact-page-hero-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+}
+
+html[data-theme] .contact-page-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 9, 14, 0.62), rgba(7, 9, 14, 0.48) 42%, rgba(7, 9, 14, 0.74));
+}
+
+html[data-theme] .contact-page-copy {
+  position: relative;
+  z-index: 2;
 }
 
 html[data-theme] .contact-page-hero .eyebrow {
