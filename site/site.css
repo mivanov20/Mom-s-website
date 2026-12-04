@@ -2629,6 +2629,16 @@ html[data-theme] .photo-hero::after {
   background: linear-gradient(180deg, rgba(7, 9, 14, 0.84) 0%, rgba(7, 9, 14, 0.62) 36%, rgba(7, 9, 14, 0.38) 68%, rgba(7, 9, 14, 0.58) 100%);
 }
 
+/* Bookkeeping hero uses a real photograph, so the fade stays darker only behind the title. */
+html[data-theme] #top.hero.photo-hero:not(.answers-hero)::after {
+  background:
+    linear-gradient(180deg, rgba(7, 9, 14, 0.78) 0%, rgba(7, 9, 14, 0.42) 32%, rgba(7, 9, 14, 0.22) 58%, rgba(7, 9, 14, 0.5) 100%);
+}
+
+html[data-theme] .start-business-hero .photo-hero-bg img {
+  object-position: center 32%;
+}
+
 html[data-theme] .start-business-hero::after {
   content: "";
   background:
@@ -2692,7 +2702,28 @@ html[data-theme] .us-hero-photo::after {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(7, 9, 14, 0.78), rgba(7, 9, 14, 0.2) 48%, rgba(7, 9, 14, 0.08) 100%);
+  background: linear-gradient(180deg, rgba(7, 9, 14, 0.08), rgba(7, 9, 14, 0.28));
+}
+
+.compliance-photo-placeholder {
+  overflow: hidden;
+}
+
+.compliance-photo-placeholder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+}
+
+.compliance-photo-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(7, 9, 14, 0.72), rgba(7, 9, 14, 0.16) 46%, rgba(7, 9, 14, 0.28));
 }
 
 /* Cards */
@@ -2949,6 +2980,12 @@ html[data-theme] .contact-details-card a:focus-visible {
   color: #ffb068;
 }
 
+@media (max-width: 760px) {
+  .compliance-photo-placeholder::after {
+    background: linear-gradient(180deg, rgba(7, 9, 14, 0.12), rgba(7, 9, 14, 0.42));
+  }
+}
+
 @media (max-width: 1180px) {
   html[data-theme] .header-inner {
     flex-wrap: wrap;
@@ -2975,4 +3012,206 @@ html[data-theme] .contact-details-card a:focus-visible {
   html[data-theme] .start-business-step + .start-business-step {
     border-top-color: transparent;
   }
+}
+
+/* Compliance hero photo fills the section, same full-bleed treatment as the other photo heroes. */
+@media (min-width: 761px) {
+  html[data-theme] .compliance-photo-placeholder {
+    inset: 0;
+    border: 0;
+  }
+}
+
+/* State Permits is one inset Luna card. The inner column rule was a second frame. */
+html[data-theme] .state-permits-block {
+  width: min(1320px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+html[data-theme] .state-permits-states {
+  border-right-width: 0;
+  border-bottom-width: 0;
+}
+
+/* ------------------------------------------------------------------
+   Shared type scale, taken from the home page.
+   One set of tokens, applied to the equivalent elements on every page.
+------------------------------------------------------------------- */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --fs-h1: clamp(1.6rem, 4.2vw, 2.85rem);
+  --lh-h1: 1.15;
+  --fw-h1: 760;
+  --fs-h2: clamp(1.4rem, 3.2vw, 2.2rem);
+  --lh-h2: 1.2;
+  --fw-h2: 800;
+  --fs-h3: 1.12rem;
+  --lh-h3: 1.2;
+  --fw-h3: 800;
+  --fs-sub: clamp(1.15rem, 2.5vw, 1.7rem);
+  --lh-sub: 1.25;
+  --fw-sub: 600;
+  --fs-body: 1rem;
+  --lh-body: 1.6;
+  --fw-body: 400;
+  --fs-small: 0.95rem;
+  --lh-small: 1.45;
+  --fs-eyebrow: 0.75rem;
+  --lh-eyebrow: 1.3;
+  --fw-eyebrow: 700;
+  --fs-btn: 0.9rem;
+  --fw-btn: 750;
+  --fs-nav: 0.82rem;
+  --fw-nav: 650;
+  --fs-footer-heading: 0.92rem;
+  --fs-footer-link: 0.88rem;
+  --fs-footer-meta: 0.85rem;
+  --fs-brand: 1.08rem;
+}
+
+html[data-theme] :is(
+  h1,
+  .hero-title,
+  .photo-hero-title,
+  .compliance-intro-copy h1,
+  .contact-page-copy h1,
+  .pricing-page h1,
+  .answers-hero-copy h1,
+  .start-business-hero .photo-hero-title,
+  .us-hero .hero-title
+) {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: var(--fw-h1);
+  letter-spacing: -0.04em;
+  text-transform: none;
+  min-height: 0;
+}
+
+html[data-theme] :is(
+  h2,
+  .service-focus-intro h2,
+  .bookkeeping-services-header h2,
+  .compliance-intro-copy h2,
+  .compliance-service-column h2,
+  .compliance-services-intro,
+  .start-business-intro h2,
+  .pricing-row h2,
+  .contact-details-copy h2,
+  .cra-reviews-title,
+  .answers-promo-section h2,
+  .state-permits-heading h2
+) {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: var(--fw-h2);
+  letter-spacing: -0.04em;
+  height: auto;
+  min-height: 0;
+}
+
+html[data-theme] :is(
+  h3,
+  .service-group h3,
+  .bk-service-col h3,
+  .start-business-step h3,
+  .featured-reading-copy h3,
+  .contact-details-card h3,
+  .pricing-package h3
+) {
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  font-weight: var(--fw-h3);
+  letter-spacing: -0.02em;
+  text-transform: none;
+  min-height: 0;
+}
+
+html[data-theme] :is(
+  .hero-subtitle,
+  .photo-hero-subtitle,
+  .answers-hero-subtitle,
+  .us-hero .hero-subtitle
+) {
+  font-size: var(--fs-sub);
+  line-height: var(--lh-sub);
+  font-weight: var(--fw-sub);
+}
+
+html[data-theme] :is(
+  p,
+  .start-business-requirements,
+  .start-business-transition,
+  .start-business-closing p,
+  .compliance-service-column p,
+  .compliance-audits-statement,
+  .us-requirements-note p,
+  .us-border-note p,
+  .contact-details-copy > p,
+  .contact-page-copy > p,
+  .pricing-page > p,
+  .answers-promo-subtitle,
+  .answers-promo-question,
+  .answers-promo-footer,
+  .cra-reviews-text,
+  .cra-reviews-quote
+) {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-weight: var(--fw-body);
+}
+
+html[data-theme] :is(.eyebrow, .kicker) {
+  font-size: var(--fs-eyebrow);
+  line-height: var(--lh-eyebrow);
+  font-weight: var(--fw-eyebrow);
+}
+
+html[data-theme] :is(li, .service-group-list li, .bk-service-list li, .start-business-step li, .pricing-details li) {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  font-weight: 400;
+}
+
+html[data-theme] .us-hero .hero-title {
+  color: var(--ink);
+}
+
+html[data-theme] nav a {
+  font-size: var(--fs-nav);
+  font-weight: var(--fw-nav);
+  line-height: 1.3;
+}
+
+html[data-theme] :is(.btn, nav a[href="contact.html"]) {
+  font-size: var(--fs-btn);
+  font-weight: var(--fw-btn);
+  line-height: 1.2;
+}
+
+html[data-theme] .brand-name {
+  font-size: var(--fs-brand);
+  font-weight: var(--fw-h1);
+  line-height: 1.2;
+}
+
+html[data-theme] .site-footer h3 {
+  font-size: var(--fs-footer-heading);
+  font-weight: var(--fw-h3);
+  line-height: 1.3;
+  letter-spacing: 0.05em;
+}
+
+html[data-theme] .site-footer :is(a, li, address) {
+  font-size: var(--fs-footer-link);
+  line-height: var(--lh-small);
+  font-weight: 400;
+}
+
+html[data-theme] .site-footer :is(.footer-tagline, .footer-copyright, .footer-bottom) {
+  font-size: var(--fs-footer-meta);
+  line-height: 1.45;
+  font-weight: 400;
 }
