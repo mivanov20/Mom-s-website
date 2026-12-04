@@ -367,9 +367,15 @@ nav a:focus-visible {
   background-repeat: no-repeat;
 }
 
-.hero#top {
+/* Home hero only. Bookkeeping and Answers use their own photo <img>.
+   The scene-mountain shorthand resets size to auto and repeat to repeat,
+   which tiles this 1285px photo across a wide screen. */
+.hero#top:not(.photo-hero):not(.us-hero) {
+  background-color: #07090e !important;
   background-image: url('../assets/1.1.flowfreight-hero-final.jpg') !important;
-  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: 72% center !important;
 }
 
 .hero::before,
@@ -2581,8 +2587,13 @@ html[data-theme] #top.answers-hero::before {
 }
 
 html[data-theme] .hero#top {
-  background-position: 72% center !important;
   min-height: max(46vh, 560px);
+}
+
+html[data-theme] .hero#top:not(.photo-hero):not(.us-hero) {
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position: 72% center !important;
 }
 
 html[data-theme] .hero#top .overlay-card {
@@ -2685,13 +2696,15 @@ html[data-theme] .replica-band::after {
   opacity: 0.06;
 }
 
-html[data-theme] .scene-mountain,
-html[data-theme] .scene-highway,
-html[data-theme] .scene-control-room,
-html[data-theme] .scene-borderline,
-html[data-theme] .scene-ledger-grid,
-html[data-theme] .scene-bookkeeping,
-html[data-theme] .scene-tax-review {
+html[data-theme] :is(
+  .scene-mountain,
+  .scene-highway,
+  .scene-control-room,
+  .scene-borderline,
+  .scene-ledger-grid,
+  .scene-bookkeeping,
+  .scene-tax-review
+):not(.hero) {
   background:
     radial-gradient(circle at 84% 16%, rgba(255, 122, 26, 0.16), transparent 34%),
     var(--bg);
