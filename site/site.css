@@ -3215,3 +3215,79 @@ html[data-theme] .site-footer :is(.footer-tagline, .footer-copyright, .footer-bo
   line-height: 1.45;
   font-weight: 400;
 }
+
+/* U.S. hero: the truck photo fills the right side. No inner card. */
+html[data-theme] .us-hero#top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+  min-height: max(52vh, 560px);
+  background-image: none !important;
+  background-color: var(--bg) !important;
+}
+
+html[data-theme] .us-hero.replica-band::after {
+  content: none;
+}
+
+html[data-theme] .us-hero-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: auto;
+  margin: 0;
+  padding: clamp(2.5rem, 6vh, 4.5rem) clamp(1.75rem, 4vw, 3.5rem) clamp(2.5rem, 6vh, 4.5rem) max(1.25rem, calc((100vw - min(1320px, 94vw)) / 2));
+}
+
+html[data-theme] .us-hero-photo {
+  position: relative;
+  align-self: stretch;
+  min-height: 100%;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: #07090e;
+  overflow: hidden;
+}
+
+html[data-theme] .us-hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 0;
+}
+
+html[data-theme] .us-hero-photo::after {
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(7, 9, 14, 0.72), rgba(7, 9, 14, 0.18) 32%, transparent 58%);
+}
+
+@media (max-width: 980px) {
+  html[data-theme] .us-hero#top {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  html[data-theme] .us-hero-photo {
+    order: -1;
+    height: 46vh;
+    min-height: 240px;
+  }
+
+  html[data-theme] .us-hero-copy {
+    padding: 1.75rem 1.25rem 2.25rem;
+  }
+
+  html[data-theme] .us-hero-photo::after {
+    background: linear-gradient(180deg, rgba(7, 9, 14, 0.12), rgba(7, 9, 14, 0.38));
+  }
+}
