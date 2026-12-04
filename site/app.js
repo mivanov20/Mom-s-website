@@ -1,3 +1,6 @@
+import lightLogo from "../assets/uploads/light logo.png";
+import darkLogo from "../assets/uploads/dark logo.png";
+
 const workflowMessages = {
   onboarding: "Start with a client intake checklist, define responsibilities, and lock down communication channels in week one.",
   dispatch: "Set daily check-in slots, assign escalation rules, and use one shared status board for dispatch, billing, and support.",
@@ -344,14 +347,14 @@ function initThemeToggle() {
   }
 
   const savedTheme = localStorage.getItem(storageKey);
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+  const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
 
   function updateLogoSources(theme) {
     logoImages.forEach((image) => {
       const lightSrc = image.getAttribute("data-logo-light");
       const darkSrc = image.getAttribute("data-logo-dark");
-      const nextSrc = theme === "dark" ? darkSrc : lightSrc;
+      const bundled = theme === "dark" ? darkLogo : lightLogo;
+      const nextSrc = bundled || (theme === "dark" ? darkSrc : lightSrc);
 
       if (!nextSrc) {
         return;
@@ -391,21 +394,32 @@ function initThemeToggle() {
   applyTheme(initialTheme);
 }
 
-function initScrollReveal() {
-  const sections = document.querySelectorAll("main.page-content > section:not(.hero)");
+function isInRevealView(element) {
+  const rect = element.getBoundingClientRect();
+  const bottomLimit = window.innerHeight * 0.92;
+  return rect.top < bottomLimit && rect.bottom > 0;
+}
 
-  if (sections.length === 0) {
+function initScrollReveal() {
+  const blocks = document.querySelectorAll(
+    "main.page-content > section:not(#top):not(.hero):not(.photo-hero), .site-footer"
+  );
+
+  if (blocks.length === 0) {
     return;
   }
 
-  sections.forEach((section) => {
-    section.classList.add("reveal-on-scroll");
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canObserve = "IntersectionObserver" in window && !reduceMotion;
+
+  blocks.forEach((block) => {
+    block.classList.add("reveal-on-scroll");
+    if (!canObserve || isInRevealView(block)) {
+      block.classList.add("is-visible");
+    }
   });
 
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    sections.forEach((section) => {
-      section.classList.add("is-visible");
-    });
+  if (!canObserve) {
     return;
   }
 
@@ -416,14 +430,12 @@ function initScrollReveal() {
       });
     },
     {
-      threshold: 0.16,
+      threshold: 0,
       rootMargin: "0px 0px -8% 0px"
     }
   );
 
-  sections.forEach((section) => {
-    observer.observe(section);
-  });
+  blocks.forEach((block) => observer.observe(block));
 }
 
 function initMenuToggle() {
